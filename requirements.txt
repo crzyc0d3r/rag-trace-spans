@@ -1,0 +1,3 @@
+# Standard library only — nothing to install.
+# (Optional, for the production-grade equivalent of this pattern:
+#  pip install opik  — see README references.)
