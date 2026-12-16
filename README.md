@@ -1,4 +1,4 @@
-# rag-trace-spans
+# Tracing a RAG pipeline
 
 A minimal, dependency-free trace/span observability layer for RAG pipelines, built around a five-span taxonomy — **query, embedding, retrieval, context, generation** — plus a toy-but-fully-instrumented RAG pipeline that shows the model catching a real failure mode.
 
@@ -22,27 +22,14 @@ Because every span carries the trace ID, you can debug attribution (walk one req
 
 | File | Responsibility |
 |---|---|
-| `tracing/spans.py` | The data model: `SpanKind` (five-stage taxonomy), `Span`, `Trace` (context-manager span API, nesting via a span stack, error capture), `Tracer` (session collection + JSON export). |
-| `tracing/viewer.py` | Console tree renderer per trace, session summary (latency by span kind, total cost), and `flag_anomalies` (low-relevance retrievals, errored spans). |
-| `ragdemo/pipeline.py` | Toy RAG pipeline: hashed bag-of-words embeddings, cosine top-k over an in-memory corpus, prompt assembly, deterministic mock LLM with simulated latency/cost — every stage wrapped in its span. |
-| `demo.py` | Runs two grounded queries + one off-corpus query, prints span trees, flags the anomaly, exports `traces.json`. |
+| [`tracing/spans.py`](tracing/spans.py) | The data model: `SpanKind` (five-stage taxonomy), `Span`, `Trace` (context-manager span API, nesting via a span stack, error capture), `Tracer` (session collection + JSON export). |
+| [`tracing/viewer.py`](tracing/viewer.py) | Console tree renderer per trace, session summary (latency by span kind, total cost), and `flag_anomalies` (low-relevance retrievals, errored spans). |
+| [`ragdemo/pipeline.py`](ragdemo/pipeline.py) | Toy RAG pipeline: hashed bag-of-words embeddings, cosine top-k over an in-memory corpus, prompt assembly, deterministic mock LLM with simulated latency/cost — every stage wrapped in its span. |
+| [`demo.py`](demo.py) | Runs two grounded queries + one off-corpus query, prints span trees, flags the anomaly, exports `traces.json`. |
 
 How the pieces fit: `ragdemo` knows nothing about rendering and `tracing` knows nothing about RAG — the pipeline just opens spans and sets attributes; the viewer and exporter consume whatever was collected.
 
-```mermaid
-flowchart LR
-    U[user query] --> Q
-    subgraph trace [one Trace - shared trace_id]
-        Q[query span] --> E[embedding span]
-        E --> R[retrieval span]
-        R --> C[context span]
-        C --> G[generation span]
-    end
-    G --> A[answer]
-    trace -->|spans + attributes| T[Tracer]
-    T --> V[console viewer<br/>+ anomaly flags]
-    T --> J[traces.json<br/>collector-ready]
-```
+![Tracing a RAG pipeline · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 

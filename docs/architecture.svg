@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="535" height="1022" viewBox="0 0 535 1022" role="img" aria-labelledby="title description">
+  <title id="title">Tracing a RAG pipeline · Architecture and data flow</title>
+  <desc id="description">user query → query span. query span → embedding span. embedding span → retrieval span. retrieval span → context span. context span → generation span. generation span → answer. one Trace - shared trace_id → Tracer (spans + attributes). Tracer → console viewer + anomaly flags. Tracer → traces.json collector-ready.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-eye" class="glyph"><path d="M2 24Q24-8 46 24 24 56 2 24Z"/><circle cx="24" cy="24" r="8"/></g>
+    <g id="i-graph" class="glyph"><path d="m12 13 13 11-14 12m14-12 11-15M25 24l12 11"/><circle cx="10" cy="11" r="6"/><circle cx="25" cy="24" r="6"/><circle cx="38" cy="8" r="5"/><circle cx="9" cy="38" r="5"/><circle cx="39" cy="37" r="6"/></g>
+    <g id="i-list" class="glyph"><path d="m4 10 4 4 7-8m5 4h24M4 24l4 4 7-8m5 4h24M4 38l4 4 7-8m5 4h24"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+  </defs>
+  <rect x="1" y="1" width="533" height="1020" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="8" y="100" width="269" height="609.98" rx="17"/>
+    <g class="gray"><path d="M142,68.15 C142,91.13 142,122.08 142,147.66" class="edge-bg"/><path d="M142,68.15 C142,91.13 142,122.08 142,147.66" class="edge"/><polygon class="arrow" points="145.61,147.38 142,157.68 138.4,147.38"/></g>
+    <g class="gray"><path d="M142,230.29 C142,240.43 142,251.77 142,262.65" class="edge-bg"/><path d="M142,230.29 C142,240.43 142,251.77 142,262.65" class="edge"/><polygon class="arrow" points="145.61,262.31 142,272.61 138.4,262.31"/></g>
+    <g class="gray"><path d="M142,345.28 C142,355.42 142,366.77 142,377.65" class="edge-bg"/><path d="M142,345.28 C142,355.42 142,366.77 142,377.65" class="edge"/><polygon class="arrow" points="145.61,377.31 142,387.61 138.4,377.31"/></g>
+    <g class="gray"><path d="M142,460.28 C142,470.42 142,481.77 142,492.65" class="edge-bg"/><path d="M142,460.28 C142,470.42 142,481.77 142,492.65" class="edge"/><polygon class="arrow" points="145.61,492.31 142,502.61 138.4,492.31"/></g>
+    <g class="gray"><path d="M142,575.28 C142,585.42 142,596.76 142,607.64" class="edge-bg"/><path d="M142,575.28 C142,585.42 142,596.76 142,607.64" class="edge"/><polygon class="arrow" points="145.61,607.3 142,617.6 138.4,607.3"/></g>
+    <g class="gray"><path d="M130.2,690.23 C122.43,712.12 112.15,741.09 103.57,765.28" class="edge-bg"/><path d="M130.2,690.23 C122.43,712.12 112.15,741.09 103.57,765.28" class="edge"/><polygon class="arrow" points="107.03,766.31 100.19,774.81 100.24,763.89"/></g>
+    <g class="gray"><path d="M182.35,709.98 C196.55,728.63 212.35,749.39 225.98,767.29" class="edge-bg"/><path d="M182.35,709.98 C196.55,728.63 212.35,749.39 225.98,767.29" class="edge"/><polygon class="arrow" points="228.77,765.01 232.14,775.38 223.03,769.37"/></g>
+    <g class="gray"><path d="M225.93,847.19 C214.23,858.6 200.9,871.6 188.29,883.89" class="edge-bg"/><path d="M225.93,847.19 C214.23,858.6 200.9,871.6 188.29,883.89" class="edge"/><polygon class="arrow" points="191.09,886.21 181.19,890.81 186.05,881.04"/></g>
+    <g class="gray"><path d="M293.78,847.19 C305.39,858.6 318.6,871.6 331.11,883.89" class="edge-bg"/><path d="M293.78,847.19 C305.39,858.6 318.6,871.6 331.11,883.89" class="edge"/><polygon class="arrow" points="333.32,881.01 338.14,890.8 328.27,886.15"/></g>
+    <rect fill="var(--cluster)" x="16" y="104" width="253" height="34" rx="8"/><text x="142.5" y="126.6" class="head">one Trace - shared trace_id</text>
+    <g class="ink"><rect class="node" x="58" y="0" width="168" height="68" rx="14"/><circle class="well" cx="89" cy="34" r="20"/><use xlink:href="#i-search" transform="translate(75.8,20.8) scale(.55)"/><text x="163" y="40" class="main">user query</text></g>
+    <g class="blue"><rect class="node" x="56" y="161.99" width="172" height="68" rx="14"/><circle class="well" cx="87" cy="195.99" r="20"/><use xlink:href="#i-search" transform="translate(73.8,182.79) scale(.55)"/><text x="163" y="201.99" class="main">query span</text></g>
+    <g class="violet"><rect class="node" x="31" y="276.99" width="222" height="68" rx="14"/><circle class="well" cx="62" cy="310.99" r="20"/><use xlink:href="#i-graph" transform="translate(48.8,297.79) scale(.55)"/><text x="163" y="316.99" class="main">embedding span</text></g>
+    <g class="blue"><rect class="node" x="45" y="391.99" width="194" height="68" rx="14"/><circle class="well" cx="76" cy="425.99" r="20"/><use xlink:href="#i-search" transform="translate(62.8,412.79) scale(.55)"/><text x="163" y="431.99" class="main">retrieval span</text></g>
+    <g class="blue"><rect class="node" x="48" y="506.98" width="188" height="68" rx="14"/><circle class="well" cx="79" cy="540.98" r="20"/><use xlink:href="#i-list" transform="translate(65.8,527.78) scale(.55)"/><text x="163" y="546.98" class="main">context span</text></g>
+    <g class="green"><rect class="node" x="33.5" y="621.98" width="217" height="68" rx="14"/><circle class="well" cx="64.5" cy="655.98" r="20"/><use xlink:href="#i-scale" transform="translate(51.3,642.78) scale(.55)"/><text x="163" y="661.98" class="main">generation span</text></g>
+    <g class="green"><rect class="node" x="14" y="778.98" width="146" height="68" rx="14"/><circle class="well" cx="45" cy="812.98" r="20"/><use xlink:href="#i-check" transform="translate(31.8,799.78) scale(.55)"/><text x="108" y="818.98" class="main">answer</text></g>
+    <g class="green"><rect class="node" x="187" y="778.98" width="146" height="68" rx="14"/><circle class="well" cx="218" cy="812.98" r="20"/><use xlink:href="#i-bars" transform="translate(204.8,799.78) scale(.55)"/><text x="281" y="818.98" class="main">Tracer</text></g>
+    <g class="violet"><rect class="node" x="32" y="893.98" width="216" height="76" rx="14"/><circle class="well" cx="63" cy="931.98" r="20"/><use xlink:href="#i-eye" transform="translate(49.8,918.78) scale(.55)"/><text x="161" y="926.48" class="main">console viewer</text><text x="161" y="949.48" class="sub">+ anomaly flags</text></g>
+    <g class="green"><rect class="node" x="275" y="893.98" width="208" height="76" rx="14"/><circle class="well" cx="306" cy="931.98" r="20"/><use xlink:href="#i-bars" transform="translate(292.8,918.78) scale(.55)"/><text x="400" y="926.48" class="main">traces.json</text><text x="400" y="949.48" class="sub">collector-ready</text></g>
+    <g class="gray"><rect class="pill" x="219.04" y="721.98" width="162" height="30" rx="10"/><text x="300.04" y="742.58" class="badge">spans + attributes</text></g>
+  </g>
+</svg>
